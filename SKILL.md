@@ -29,6 +29,8 @@ Use this skill for UI or high-fidelity prototype work in an existing frontend. W
 
 - In newly added or modified UI, read-only content must look like display content: no visible input borders, editor focus cues, placeholders, resize handles, or other edit affordances. Show controls only in edit mode while preserving readable selection, accessibility, viewing, and navigation. During the first `extract`, preserve the source styles exactly and defer later state cleanup.
 
+- **禁用原因提示：** 按钮或功能禁用时，必须在原按钮或对应控件上鼠标悬停显示当前具体禁用原因；禁止在旁边额外增加说明文字、说明行或提示图标。确保控件处于禁用状态时仍能触发悬停提示，不能为显示提示而恢复原操作；如需包裹元素接收悬停，其触发区域须与原控件位置重合，不新增可见控件。
+
 ## Prototype confirmation and locks
 
 - Before adding a confirmation or lock, identify affected screens/fields, viewability, navigation, lifetime, refresh behavior, and any storage needed. Ask the user to choose recovery/reset behavior when a lock could obstruct review; do not silently add persistence or controls. Resolve conflicts with the final approval process above.
@@ -49,6 +51,7 @@ Use this skill for UI or high-fidelity prototype work in an existing frontend. W
 - During the first `extract`, preserve all frontend styles, layout, DOM/template structure, states, assets, theme values, breakpoints, class names, and visual output exactly. Remove backend dependencies only within the requested scope; replace data only after demo-data approval, mark meaningful removals with `[UI-FORGE] removed: <reason>`, and record the mapping in `extraction-report.md`. Do not tokenize or refactor styles/components in this pass; report a blocker instead of making a visual change.
 - Frontend work is limited to views, styles, static assets, routing, local presentation state, and explicitly authorized project PRD-file operations. Preserve requested states and interactions; do not infer replacement APIs, domain models, secrets, or extra demo content.
 - After `extract`, reuse nearby existing visual rules, tokens, and shared components. Add a token, variant, or shared component only when the requested UI requires it; do not globally consolidate styles or components.
+- **高度与滚动约束：** 修改列表、长表单、弹窗或抽屉前，明确滚动容器，以及哪些区域固定、随正文滚出或滚到指定位置后吸附；已有明确要求不重复询问。数据列表利用可用高度，不能仅把无限长名单移进滚动容器就视为解决；沿用已确认的分页策略，新增分页或改变每页数量前先确认。弹窗标题与关闭入口、底部已有操作保持可见；吸附的侧栏、区块标题和表头不得互相遮挡，表头与数据列保持对齐，其他字段按确认的行为滚出。禁止裁切内容、隐藏数据或压缩字号掩盖溢出。完成后做一次针对实际滚动行为的检查，覆盖相关的吸附位置与按钮可达性；不能仅凭 CSS 已修改就宣称验证通过。PRD 保持独立滚动，首次提取仍保护原样式，只处理本次指定范围。
 
 ## Finish
 
