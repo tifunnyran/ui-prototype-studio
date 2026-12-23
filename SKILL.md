@@ -1,16 +1,21 @@
 ---
 name: ui-prototype-studio
-description: For UI design or high-fidelity prototype changes in an existing frontend codebase, with an optional mode for writing and editing page-aligned PRDs inside the prototype. Ask for project opt-in on first use. Preserve all frontend styles during the first extraction. Not for backend-only work.
+description: For UI design and high-fidelity prototypes in existing frontend codebases, and for writing, organizing, or updating their preliminary requirements-confirmation documents and business tutorials. Apply the relevant document rules without an explicit skill mention. Optional page-aligned PRD mode. Ask for project opt-in on first use and preserve frontend styles during first extraction. Not for backend-only implementation or unrelated document work.
 ---
 
 # UI Prototype Studio
 
-Use this skill for UI or high-fidelity prototype work in an existing frontend. Work from the existing UI and framework; choose `extract`, `extend`, or `add` and read [references/modes.md](references/modes.md). This skill is UI-only and does not implement backend APIs or business logic.
+For UI or high-fidelity prototype work, use the existing UI and framework; choose `extract`, `extend`, or `add` and read [references/modes.md](references/modes.md). For associated preliminary requirements documents and business tutorials, use the document route below without entering implementation modes. This skill does not implement backend APIs or business logic.
 
 ## Project opt-in
 
 - At the first applicable UI, prototype, or PRD task, verify a project-specific opt-in for automatic `ui-prototype-studio` use and whether PRD mode is enabled. If either choice is missing, ask with short selectable questions before editing; installation itself cannot prompt, and silence or a preselected option is not approval.
 - After affirmative opt-in, add the concise rule requiring `ui-prototype-studio` for that project's UI and prototype modifications to its `AGENTS.md` without removing existing instructions. Do not ask again when recorded; a declined PRD choice stays off until the user explicitly enables it. Opt-in does not approve a particular implementation, conflict resolution, or demo data; backend-only work remains outside this skill.
+
+## Requirements documents and tutorials
+
+- When writing, organizing, or updating preliminary requirements-confirmation documents or related business tutorials, automatically apply [references/requirements.md](references/requirements.md), without requiring an explicit skill mention. Read the current project's `AGENTS.md` and any document index it identifies; keep concrete document locations, IDs, links, page entrances, and business values in that project rather than in this global skill.
+- Preliminary documents hold discussions, proposals, confirmed requirements, and open questions; in-prototype PRDs describe confirmed, implemented behavior. Document work or requirement approval alone does not authorize prototype changes or PRD synchronization. Read PRD references only when that work is actually in scope.
 
 ## CTO role
 
@@ -56,5 +61,6 @@ Use this skill for UI or high-fidelity prototype work in an existing frontend. W
 ## Finish
 
 - For one frontend app, reuse its existing dev server and URL; if none exists, use one fixed project port. Do not start duplicate per-conversation servers or accept an incremented port for the same app.
+- Re-read targets before edits in a shared workspace and preserve other conversations' changes. Obtain project-specific ports, Git remotes, and safety boundaries from `AGENTS.md`; do not hard-code them globally. Debug in a separate browser window and close it afterward. Inspect real business code only when explicitly requested and read-only; do not fetch web GPT conversations or enable local new-message popups without the user's request.
 - Verify only the changed area with the smallest relevant check; a small edit gets one focused check by default and stops when it passes. Do not routinely run full suites, repeat builds, traverse pages, open browsers, or batch screenshots.
 - For first `extract`, verify requested unchanged styles and run [scripts/validate.sh](scripts/validate.sh) once. For `extend`/`add`, run the scanner only for a concrete backend or secret-residue risk. Create `extraction-report.md` from the [report template](assets/extraction-report.md) only for first `extract`, unless the user explicitly requests a report.
